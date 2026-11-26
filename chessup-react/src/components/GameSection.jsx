@@ -157,14 +157,20 @@ function GameSection() {
     if (!clockStarted || finished) return undefined;
     const interval = window.setInterval(() => {
       const activeColor = game.turn();
-      setRemaining((current) => {
-        const next = Math.max(0, current[activeColor] - 1);
-        if (next <= 0) setTimeoutWinner(activeColor === "w" ? "b" : "w");
-        return { ...current, [activeColor]: next };
-      });
+      setRemaining((current) => ({
+        ...current,
+        [activeColor]: Math.max(0, current[activeColor] - 1)
+      }));
     }, 1000);
     return () => window.clearInterval(interval);
   }, [clockStarted, finished, version, game]);
+
+  useEffect(() => {
+    if (!clockStarted || finished) return;
+    if (remaining[game.turn()] <= 0) {
+      setTimeoutWinner(game.turn() === "w" ? "b" : "w");
+    }
+  }, [clockStarted, finished, remaining, game]);
 
   useEffect(() => {
     if (opponent !== "computer" || game.turn() !== "b" || finished) {
