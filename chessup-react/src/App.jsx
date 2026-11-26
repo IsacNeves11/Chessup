@@ -1,0 +1,49 @@
+import Header from "./components/Header.jsx";
+import Hero from "./components/Hero.jsx";
+import FeatureCard from "./components/FeatureCard.jsx";
+import GameSection from "./components/GameSection.jsx";
+import { ChallengesSection, HistorySection, LearningSection } from "./components/ContentSections.jsx";
+import Footer from "./components/Footer.jsx";
+
+const features = [
+  { icon: "♟", iconClass: "icon-blue", title: "Jogar xadrez", description: "Faça jogadas legais, acompanhe o relógio e pratique contra outra pessoa ou contra o computador.", linkText: "Ver demonstração →", href: "#tabuleiro" },
+  { icon: "✦", iconClass: "icon-green", title: "Desafios", description: "Ideias de exercícios para treinar o raciocínio e aprender táticas.", linkText: "Ver desafios →", href: "#problemas" },
+  { icon: "◈", iconClass: "icon-gold", title: "Aprender", description: "Conteúdos introdutórios para entender os movimentos das peças.", linkText: "Aprender as regras →", href: "#aprendizado" }
+];
+
+function App() {
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <section className="section container" id="recursos">
+          <div className="section-heading">
+            <span className="section-label">O que você pode explorar</span>
+            <h2>Conhecimento que entra em jogo.</h2>
+            <p>Explore o tabuleiro interativo, os desafios demonstrativos e os conteúdos introdutórios.</p>
+          </div>
+          <div className="feature-grid">
+            {features.map((feature) => <FeatureCard key={feature.title} {...feature} />)}
+          </div>
+        </section>
+        <GameSection />
+        <ChallengesSection />
+        <HistorySection />
+        <LearningSection />
+        <section className="learning-banner">
+          <div className="learning-symbol" aria-hidden="true">♙</div>
+          <div>
+            <span className="section-label label-light">Chess Up</span>
+            <h2>Estratégia também se aprende.</h2>
+            <p>Esta versão apresenta o conceito visual do projeto e suas principais áreas.</p>
+          </div>
+          <a href="../sobre.html" className="button button-light">Sobre o projeto →</a>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default App;
