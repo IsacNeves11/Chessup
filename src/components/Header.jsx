@@ -1,4 +1,4 @@
-function Header() {
+function Header({ currentPage = "inicio" }) {
   return (
     <header className="site-header">
       <nav className="navbar container" aria-label="Navegação principal">
@@ -10,13 +10,13 @@ function Header() {
         <label className="menu-overlay" htmlFor="menu-checkbox" aria-label="Fechar menu"></label>
         <div className="nav-links" id="nav-links">
           <a className="menu-brand" href="#inicio" aria-label="Chess Up - Início"><img src="./imagens/logo-chessup.png" alt="Chess Up" /></a>
-          <a className="nav-link active" href="#inicio" aria-current="page"><span aria-hidden="true">⌂</span><span>Início</span></a>
+          <a className={"nav-link" + (currentPage === "inicio" ? " active" : "")} href="#inicio" aria-current={currentPage === "inicio" ? "page" : undefined}><span aria-hidden="true">⌂</span><span>Início</span></a>
           <a className="nav-link" href="#tabuleiro"><span aria-hidden="true">♟</span><span>Jogar</span></a>
           <a className="nav-link" href="#problemas"><span aria-hidden="true">▦</span><span>Desafios</span></a>
           <a className="nav-link" href="#partidas"><span aria-hidden="true">♜</span><span>Partidas</span></a>
           <a className="nav-link" href="#aprendizado"><span aria-hidden="true">◈</span><span>Aprender</span></a>
-          <a className="nav-link" href="../suporte.html"><span aria-hidden="true">?</span><span>Suporte</span></a>
-          <a className="nav-cta" href="../sobre.html"><span>Sobre mim</span><span aria-hidden="true">↗</span></a>
+          <a className={"nav-link" + (currentPage === "suporte" ? " active" : "")} href="#suporte"><span aria-hidden="true">?</span><span>Suporte</span></a>
+          <a className={"nav-cta" + (currentPage === "sobre" ? " active" : "")} href="#sobre"><span>Sobre mim</span><span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>

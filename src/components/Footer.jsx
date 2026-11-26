@@ -6,7 +6,7 @@ function Footer() {
           <img src="./imagens/logo-chessup.png" alt="Logo do Chess Up" />
         </a>
         <p>Chess Up — xadrez e tecnologia.</p>
-        <a className="footer-github" href="https://github.com/IsacNeves11" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a className="footer-github" href="https://github.com/IsacNeves11/Chessup" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </footer>
   );

@@ -1317,3 +1317,7 @@ button:disabled{opacity:.48;cursor:not-allowed}
         padding: 13px 14px;
     }
 }
+
+
+/* A aplicação React controla a raiz do documento. */
+#root { min-height: 100vh; }
