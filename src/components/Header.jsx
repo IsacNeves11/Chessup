@@ -1,4 +1,7 @@
+import { useAuth } from "../context/AuthContext.jsx";
+
 function Header({ currentPage = "inicio" }) {
+  const { user } = useAuth();
   return (
     <header className="site-header">
       <nav className="navbar container" aria-label="Navegação principal">
@@ -16,7 +19,8 @@ function Header({ currentPage = "inicio" }) {
           <a className="nav-link" href="#partidas"><span aria-hidden="true">♜</span><span>Partidas</span></a>
           <a className="nav-link" href="#aprendizado"><span aria-hidden="true">◈</span><span>Aprender</span></a>
           <a className={"nav-link" + (currentPage === "suporte" ? " active" : "")} href="#suporte"><span aria-hidden="true">?</span><span>Suporte</span></a>
-          <a className={"nav-cta" + (currentPage === "sobre" ? " active" : "")} href="#sobre"><span>Sobre mim</span><span aria-hidden="true">↗</span></a>
+          <a className={"nav-link" + (currentPage === "sobre" ? " active" : "")} href="#sobre"><span>Sobre mim</span></a>
+          <a className="nav-cta" href="#conta"><span aria-hidden="true">♙</span><span>{user ? "Minha conta" : "Entrar"}</span></a>
         </div>
       </nav>
     </header>
