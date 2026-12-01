@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import GameBoard from "./GameBoard.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { saveGame } from "../services/games.js";
 
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 20 };
 
@@ -39,6 +41,10 @@ function chooseComputerMove(game) {
 }
 
 function GameSection() {
+  const { user } = useAuth();
+  const savedGameRef = useRef(false);
+  const startedAtRef = useRef(null);
+  const [saveFeedback, setSaveFeedback] = useState("");
   const [game] = useState(() => new Chess());
   const [version, setVersion] = useState(0);
   const [selectedSquare, setSelectedSquare] = useState(null);
@@ -65,6 +71,9 @@ function GameSection() {
 
   function resetGame(nextMinutes = minutesPerSide) {
     game.reset();
+    savedGameRef.current = false;
+    startedAtRef.current = null;
+    setSaveFeedback("");
     setSelectedSquare(null);
     setLegalMoves([]);
     setRemaining({ w: nextMinutes * 60, b: nextMinutes * 60 });
@@ -81,6 +90,7 @@ function GameSection() {
       if (!move) return;
       setSelectedSquare(null);
       setLegalMoves([]);
+      if (!clockStarted) startedAtRef.current = Date.now();
       setClockStarted(true);
       setNotice("Jogada realizada. A partida continua.");
       refresh();
@@ -190,6 +200,54 @@ function GameSection() {
     return () => window.clearTimeout(timeout);
   }, [opponent, version, finished, game]);
 
+  useEffect(() => {
+    if (!finished) return;
+
+    if (!user) {
+      setSaveFeedback("Entre na sua conta para salvar esta partida no seu histórico.");
+      return;
+    }
+
+    if (savedGameRef.current) return;
+    savedGameRef.current = true;
+    setSaveFeedback("Salvando partida no seu histórico...");
+
+    const winner = timeoutWinner || (game.isCheckmate()
+      ? (game.turn() === "w" ? "b" : "w")
+      : null);
+    const result = winner === "w" ? "white_win" : winner === "b" ? "black_win" : "draw";
+    const termination = timeoutWinner
+      ? "timeout"
+      : game.isCheckmate()
+        ? "checkmate"
+        : game.isStalemate()
+          ? "stalemate"
+          : "draw";
+    const finishedAt = new Date().toISOString();
+    const startedAt = new Date(startedAtRef.current ?? Date.now()).toISOString();
+    const moves = game.history();
+
+    saveGame({
+      user_id: user.id,
+      opponent_type: opponent,
+      time_control: selectedMode,
+      result,
+      termination,
+      pgn: game.pgn(),
+      moves,
+      move_count: moves.length,
+      duration_seconds: Math.max(0, Math.floor((Date.now() - (startedAtRef.current ?? Date.now())) / 1000)),
+      started_at: startedAt,
+      finished_at: finishedAt
+    })
+      .then(() => setSaveFeedback("Partida salva no seu histórico pessoal."))
+      .catch((error) => {
+        console.error("Erro ao salvar partida:", error);
+        savedGameRef.current = false;
+        setSaveFeedback("Não foi possível salvar. Confira se a tabela games foi criada no Supabase.");
+      });
+  }, [finished, user, timeoutWinner, game, opponent, selectedMode, version]);
+
   let statusMessage = notice;
   let badgeText = "Pronto para jogar";
   if (timeoutWinner) {
@@ -285,13 +343,19 @@ function GameSection() {
             <p className="small-note">O computador usa uma estratégia básica. As partidas são locais, não ficam salvas após atualizar a página e não possuem modo on-line.</p>
           </article>
           <article className="panel stats-panel">
-            <h3>Resumo ilustrativo</h3>
-            <div className="stat-grid">
-              <div className="stat-card"><strong>08</strong><span>Partidas de exemplo</span></div>
-              <div className="stat-card"><strong>05</strong><span>Vitórias de exemplo</span></div>
-              <div className="stat-card"><strong>01</strong><span>Empate de exemplo</span></div>
-            </div>
-            <p className="small-note">Números fictícios usados apenas para demonstrar o layout.</p>
+            <h3>Seu histórico pessoal</h3>
+            {user ? (
+              <>
+                <p className="small-note">Conectado como <strong>{user.email}</strong>.</p>
+                <p className="small-note">As partidas concluídas são salvas automaticamente e aparecem na seção Partidas.</p>
+              </>
+            ) : (
+              <>
+                <p className="small-note">Entre na sua conta para salvar as partidas e acompanhar seu histórico.</p>
+                <a className="button button-primary button-full" href="#conta">Entrar ou criar conta</a>
+              </>
+            )}
+            {saveFeedback && <p className="auth-feedback success" role="status">{saveFeedback}</p>}
           </article>
         </aside>
       </div>
