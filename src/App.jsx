@@ -7,6 +7,7 @@ import { ChallengesSection, HistorySection, LearningSection } from "./components
 import AboutPage from "./components/AboutPage.jsx";
 import SupportPage from "./components/SupportPage.jsx";
 import Footer from "./components/Footer.jsx";
+import AccountPage from "./components/AccountPage.jsx";
 
 const features = [
   { icon: "♟", iconClass: "icon-blue", title: "Jogar xadrez", description: "Faça jogadas legais, acompanhe o relógio e pratique contra outra pessoa ou contra o computador.", linkText: "Ver demonstração →", href: "#tabuleiro" },
@@ -37,7 +38,7 @@ function App() {
     }
   }, [route]);
 
-  const page = route === "sobre" ? "sobre" : route === "suporte" ? "suporte" : "inicio";
+  const page = route === "sobre" ? "sobre" : route === "suporte" ? "suporte" : route === "conta" ? "conta" : "inicio";
 
   return (
     <>
@@ -46,6 +47,8 @@ function App() {
         <AboutPage />
       ) : page === "suporte" ? (
         <SupportPage />
+      ) : page === "conta" ? (
+        <AccountPage />
       ) : (
         <main>
           <Hero />
