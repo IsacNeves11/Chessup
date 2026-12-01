@@ -1321,3 +1321,157 @@ button:disabled{opacity:.48;cursor:not-allowed}
 
 /* A aplicação React controla a raiz do documento. */
 #root { min-height: 100vh; }
+
+
+/* CONTA DO ALUNO — LOGIN E CADASTRO */
+.auth-shell {
+    display: flex;
+    justify-content: center;
+    padding-block: 48px 72px;
+}
+.auth-panel {
+    width: min(100%, 540px);
+    padding: 32px;
+}
+.auth-panel h1 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    line-height: 1.2;
+}
+.auth-panel > p {
+    color: var(--gray-500);
+}
+.auth-muted {
+    margin: 0 0 22px;
+    color: var(--gray-500);
+}
+.auth-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 24px;
+    padding: 5px;
+    border-radius: 12px;
+    background: var(--gray-50);
+}
+.auth-tabs button {
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: var(--gray-500);
+    background: transparent;
+    font-weight: 700;
+    cursor: pointer;
+}
+.auth-tabs button.is-active {
+    border-color: var(--gray-200);
+    color: var(--navy);
+    background: #FFF;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .06);
+}
+.auth-form {
+    display: grid;
+    gap: 16px;
+}
+.auth-form label {
+    display: grid;
+    gap: 7px;
+    color: var(--navy);
+    font-size: .9rem;
+    font-weight: 700;
+}
+.auth-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 13px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: var(--gray-900);
+    background: #FFF;
+    font: inherit;
+    font-weight: 400;
+}
+.auth-input:focus-visible {
+    outline: 3px solid #93C5FD;
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+.button-full {
+    width: 100%;
+}
+.auth-feedback {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+.auth-feedback.success {
+    color: #166534;
+    background: #DCFCE7;
+}
+.auth-feedback.error {
+    color: #991B1B;
+    background: #FEE2E2;
+}
+.auth-footnote {
+    margin: 18px 0 0;
+    color: var(--gray-500);
+    font-size: .8rem;
+}
+.account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    color: #1D4ED8;
+    background: #EFF6FF;
+    font-size: 2rem;
+}
+.account-email {
+    margin: 4px 0 18px;
+    color: var(--navy) !important;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+.auth-panel .button + .button {
+    margin-top: 12px;
+}
+.history-list-heading {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-200);
+}
+.history-pgn {
+    margin-top: 10px;
+    color: var(--blue);
+    font-size: .82rem;
+}
+.history-pgn summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+.history-pgn pre {
+    max-width: 100%;
+    padding: 12px;
+    overflow-x: auto;
+    border-radius: 8px;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+@media screen and (max-width: 680px) {
+    .auth-shell {
+        padding-block: 28px 48px;
+    }
+    .auth-panel {
+        padding: 22px 18px;
+    }
+}
