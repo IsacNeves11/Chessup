@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import FeatureCard from "./FeatureCard.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { getMyGames } from "../services/games.js";
 
 const challenges = [
   { icon: "♛", iconClass: "icon-blue", level: "Iniciante", title: "Mate em um lance", description: "Identificar um movimento que deixaria o rei adversário sem saída.", linkText: "Desafio ilustrativo" },
@@ -37,26 +40,118 @@ export function ChallengesSection() {
 }
 
 export function HistorySection() {
+  const { user } = useAuth();
+  const [games, setGames] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    if (!user) {
+      setGames([]);
+      setError("");
+      setLoading(false);
+      return () => { active = false; };
+    }
+
+    setLoading(true);
+    setError("");
+    getMyGames(user.id)
+      .then((items) => {
+        if (active) setGames(items);
+      })
+      .catch((loadError) => {
+        console.error("Erro ao carregar histórico:", loadError);
+        if (active) setError("Não foi possível carregar o histórico. Confirme se o SQL do Supabase já foi executado.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [user]);
+
+  const computerGames = games.filter((game) => game.opponent_type === "computer");
+  const wins = computerGames.filter((game) => game.result === "white_win").length;
+  const losses = computerGames.filter((game) => game.result === "black_win").length;
+  const draws = computerGames.filter((game) => game.result === "draw").length;
+
+  function resultLabel(game) {
+    if (game.result === "draw") return "Empate";
+    if (game.opponent_type === "computer") {
+      return game.result === "white_win" ? "Vitória contra o computador" : "Derrota contra o computador";
+    }
+    return game.result === "white_win" ? "Vitória das brancas" : "Vitória das pretas";
+  }
+
+  function timeLabel(value) {
+    return ({ rapid: "Rápida · 10 min", blitz: "Blitz · 5 min", bullet: "Bullet · 1 min" })[value] || value;
+  }
+
+  function durationLabel(seconds) {
+    const minutes = Math.floor((seconds || 0) / 60);
+    const rest = (seconds || 0) % 60;
+    return minutes ? minutes + " min " + rest + " s" : rest + " s";
+  }
+
   return (
     <section className="content-section container" id="partidas">
       <div className="section-heading">
         <span className="section-label">Partidas</span>
-        <h2>Exemplo de histórico</h2>
-        <p>Modelo visual de como os resultados poderão aparecer futuramente.</p>
+        <h2>Meu histórico</h2>
+        <p>Veja as partidas que você concluiu e acompanhe seus resultados.</p>
       </div>
-      <article className="panel history-panel">
-        <div className="history-header"><h3>Partidas recentes</h3><span className="difficulty">Dados de demonstração</span></div>
-        <ol className="history-list">
-          {exampleGames.map((item) => (
-            <li className="history-item" key={item.title}>
-              <div className="history-item-main">
-                <strong>{item.title}</strong><p>{item.subtitle}</p><span className="history-reason">{item.reason}</span>
-              </div>
-              <span className="history-move-count">{item.moves}</span>
-            </li>
-          ))}
-        </ol>
-      </article>
+
+      {!user ? (
+        <article className="panel history-panel">
+          <h3>Entre para consultar seu histórico</h3>
+          <p className="small-note">Cada aluno tem uma conta e só consegue visualizar as próprias partidas.</p>
+          <a className="button button-primary" href="#conta">Entrar ou criar conta</a>
+        </article>
+      ) : (
+        <article className="panel history-panel">
+          <div className="history-header">
+            <h3>Seu desempenho contra o computador</h3>
+            <span className="difficulty">{computerGames.length} partidas</span>
+          </div>
+          <div className="stat-grid">
+            <div className="stat-card"><strong>{wins}</strong><span>Vitórias</span></div>
+            <div className="stat-card"><strong>{losses}</strong><span>Derrotas</span></div>
+            <div className="stat-card"><strong>{draws}</strong><span>Empates</span></div>
+          </div>
+          <p className="small-note">As estatísticas consideram partidas contra o computador, nas quais você joga com as brancas. Partidas entre duas pessoas também ficam no histórico, mas não entram nesses números.</p>
+
+          <div className="history-header history-list-heading">
+            <h3>Partidas recentes</h3>
+          </div>
+          {loading ? (
+            <p className="small-note">Carregando suas partidas...</p>
+          ) : error ? (
+            <p className="auth-feedback error" role="alert">{error}</p>
+          ) : games.length === 0 ? (
+            <p className="small-note">Você ainda não tem partidas salvas. Termine uma partida para ela aparecer aqui.</p>
+          ) : (
+            <ol className="history-list">
+              {games.map((game) => (
+                <li className="history-item" key={game.id}>
+                  <div className="history-item-main">
+                    <strong>{resultLabel(game)}</strong>
+                    <p>{timeLabel(game.time_control)} · {game.opponent_type === "computer" ? "Contra computador" : "Dois jogadores"} · {game.move_count} lances</p>
+                    <span className="history-reason">{new Date(game.finished_at).toLocaleString("pt-BR")} · {durationLabel(game.duration_seconds)}</span>
+                    {game.pgn && (
+                      <details className="history-pgn">
+                        <summary>Ver notação PGN</summary>
+                        <pre>{game.pgn}</pre>
+                      </details>
+                    )}
+                  </div>
+                  <span className="history-move-count">{game.result === "draw" ? "½–½" : game.result === "white_win" ? "1–0" : "0–1"}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </article>
+      )}
     </section>
   );
 }
