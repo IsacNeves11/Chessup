@@ -63,3 +63,22 @@ As partidas são locais e não são salvas em uma conta ou servidor. Não há pa
 ## Publicação
 
 O repositório inclui um fluxo do GitHub Actions que instala as dependências, executa npm run build e publica a pasta dist no GitHub Pages. Em Settings > Pages, a origem de publicação precisa estar definida como GitHub Actions.
+
+## Contas e histórico com Supabase
+
+A Chess Up usa Supabase Auth para cadastro/login e PostgreSQL para guardar as partidas concluídas. Cada aluno consulta somente os próprios registros, protegido por Row Level Security (RLS).
+
+### Configuração
+
+1. Crie um projeto no Supabase.
+2. No painel, abra **SQL Editor**, crie uma consulta e execute o conteúdo de `supabase/schema.sql`.
+3. Em **Authentication > URL Configuration**, configure a URL pública da Chess Up como Site URL e inclua os endereços de desenvolvimento e produção na lista de Redirect URLs.
+4. Em **Project Settings > API**, copie a Project URL e a Publishable key.
+5. Na Vercel, adicione as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` para Production, Preview e Development.
+6. Para desenvolvimento local, copie `.env.example` para `.env.local` e preencha as mesmas duas variáveis.
+
+A Publishable key pode ser usada no navegador quando as tabelas estão protegidas por RLS. Nunca coloque uma Secret key ou senha do banco em variáveis `VITE_*` ou no código do frontend.
+
+### Histórico
+
+As partidas concluídas são salvas com resultado, modo de jogo, movimentos em SAN e PGN. As estatísticas de vitórias/derrotas/empates consideram partidas contra o computador, porque nesse modo o aluno joga com as peças brancas. Partidas de dois jogadores também são salvas, mas não entram nas estatísticas individuais, pois os dois lados usam o mesmo dispositivo.
