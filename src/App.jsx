@@ -25,7 +25,7 @@ function App() {
   }, []);
 
   useEffect(() => {
-    if (route === "sobre" || route === "suporte") {
+    if (route === "sobre" || route === "suporte" || route === "conta") {
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
