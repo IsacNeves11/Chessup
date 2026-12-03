@@ -1506,3 +1506,58 @@ button:disabled{opacity:.48;cursor:not-allowed}
         margin-top: 8px;
     }
 }
+
+
+/* AJUDA DE INSTALAÇÃO DA PWA */
+.install-help {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(6, 18, 29, .72);
+}
+.install-help-card {
+    position: relative;
+    width: min(100%, 390px);
+    padding: 30px 26px 26px;
+    border-radius: 20px;
+    color: #173247;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(0,0,0,.25);
+    text-align: center;
+}
+.install-help-card h2 {
+    margin: 12px 0 10px;
+    font-size: 1.35rem;
+}
+.install-help-card p {
+    margin: 0 0 22px;
+    color: #536574;
+    line-height: 1.65;
+}
+.install-help-card .button {
+    border: 0;
+    cursor: pointer;
+}
+.install-help-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    color: #fff;
+    background: #10283d;
+    font-size: 2rem;
+}
+.install-help-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    border: 0;
+    color: #536574;
+    background: transparent;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
