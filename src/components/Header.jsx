@@ -1,4 +1,5 @@
 import { useAuth } from "../context/AuthContext.jsx";
+import InstallAppButton from "./InstallAppButton.jsx";
 
 function Header({ currentPage = "inicio" }) {
   const { user } = useAuth();
@@ -21,6 +22,7 @@ function Header({ currentPage = "inicio" }) {
           <a className={"nav-link" + (currentPage === "suporte" ? " active" : "")} href="#suporte"><span aria-hidden="true">?</span><span>Suporte</span></a>
           <a className={"nav-link" + (currentPage === "sobre" ? " active" : "")} href="#sobre"><span>Sobre mim</span></a>
           <a className="nav-cta" href="#conta"><span aria-hidden="true">♙</span><span>{user ? "Minha conta" : "Entrar"}</span></a>
+          <InstallAppButton />
         </div>
       </nav>
     </header>
