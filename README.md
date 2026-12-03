@@ -82,3 +82,14 @@ A Publishable key pode ser usada no navegador quando as tabelas estão protegida
 ### Histórico
 
 As partidas concluídas são salvas com resultado, modo de jogo, movimentos em SAN e PGN. As estatísticas de vitórias/derrotas/empates consideram partidas contra o computador, porque nesse modo o aluno joga com as peças brancas. Partidas de dois jogadores também são salvas, mas não entram nas estatísticas individuais, pois os dois lados usam o mesmo dispositivo.
+
+
+## Instalar como aplicativo (PWA)
+
+A Chess Up também pode ser instalada no celular ou computador. O Vite Plugin PWA gera o manifesto, registra o Service Worker e mantém os arquivos estáticos da interface disponíveis para abrir a aplicação sem conexão.
+
+- **Android / Chrome:** abra a Chess Up e use o botão **Instalar app** ou o menu do navegador.
+- **iPhone / Safari:** toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
+- **Computador / Chrome ou Edge:** use **Instalar Chess Up** no botão de instalação ou no menu do navegador.
+
+O tabuleiro e os arquivos já armazenados podem abrir offline. Login, sincronização de partidas e recursos do Supabase precisam de internet.
