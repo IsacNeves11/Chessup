@@ -1561,3 +1561,71 @@ button:disabled{opacity:.48;cursor:not-allowed}
     font-size: 1.8rem;
     cursor: pointer;
 }
+
+
+
+/* DESAFIOS INTERATIVOS */
+.challenge-card .difficulty {
+    display: inline-flex;
+    width: fit-content;
+    margin-top: 4px;
+}
+.challenge-quiz {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--gray-200);
+}
+.challenge-quiz > strong {
+    color: var(--navy);
+    font-size: .92rem;
+    line-height: 1.45;
+}
+.challenge-select-label {
+    color: var(--gray-500);
+    font-size: .78rem;
+    font-weight: 700;
+}
+.challenge-quiz select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 34px 10px 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    color: var(--gray-900);
+    background: #FFF;
+    font: inherit;
+    font-size: .86rem;
+}
+.challenge-quiz select:focus-visible {
+    outline: 3px solid #93C5FD;
+    outline-offset: 2px;
+    border-color: var(--blue);
+}
+.challenge-quiz .button {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: .86rem;
+}
+.challenge-feedback {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+.challenge-feedback p {
+    margin: 5px 0 0;
+}
+.challenge-feedback.is-correct {
+    color: #166534;
+    background: #DCFCE7;
+}
+.challenge-feedback.is-wrong {
+    color: #92400E;
+    background: #FEF3C7;
+}
+.challenge-feedback .button {
+    margin-top: 12px;
+}
