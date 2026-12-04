@@ -12,13 +12,21 @@ const topics = [
     ["Como jogo contra o computador?", ["No painel Formato de partida, selecione Contra computador.", "Você joga com as peças brancas e o computador com as pretas.", "O adversário usa uma estratégia básica e não tem níveis de dificuldade nesta versão."]]
   ]},
   { title: "Desafios", questions: [
-    ["Como consulto os desafios de xadrez?", ["No menu superior, selecione Desafios ou clique em Conhecer desafios.", "Leia os cartões Mate em um lance, Garfo de cavalo e Proteja suas peças.", "Os cartões são ilustrativos; resolver desafios e conferir respostas ainda não está disponível."]]
+    ["Como respondo aos desafios de xadrez?", ["No menu superior, selecione Desafios ou clique em Conhecer desafios.", "Escolha uma alternativa no cartão que deseja responder.", "Clique em Conferir resposta para ver se acertou e ler a explicação.", "Quando errar, escolha Tentar novamente para responder outra vez."]]
   ]},
   { title: "Partidas", questions: [
     ["Como consulto o histórico de partidas?", ["Entre ou crie uma conta na área Minha conta.", "Conclua uma partida enquanto estiver conectado para que ela seja salva automaticamente.", "No menu superior, selecione Partidas para consultar seus últimos 50 jogos e abrir a notação PGN.", "As estatísticas de vitórias, derrotas e empates consideram apenas partidas contra o computador. Partidas entre duas pessoas também aparecem na lista, mas não entram nesses números.", "Partidas não concluídas e partidas realizadas sem login não são salvas na conta."]]
   ]},
   { title: "Aprender", questions: [
     ["Onde vejo como as peças se movimentam?", ["No menu superior, selecione Aprender.", "Consulte os cartões de Rei, Dama, Torre, Bispo, Cavalo e Peão.", "Cada cartão apresenta um resumo introdutório do movimento da peça."]]
+  ]},
+  { title: "Conta do aluno", questions: [
+    ["Como crio minha conta?", ["No menu superior, selecione Entrar.", "Na tela da conta, escolha Criar conta.", "Informe seu nome, e-mail e uma senha com pelo menos 6 caracteres.", "Se a confirmação de e-mail estiver ativada, abra a mensagem enviada pelo Supabase e confirme o endereço antes de entrar."]],
+    ["Como entro ou saio da minha conta?", ["Abra Entrar no menu superior.", "Na aba Entrar, informe o e-mail e a senha cadastrados.", "Para sair, abra Minha conta e clique em Sair da conta."]],
+    ["Como minhas partidas são guardadas?", ["Entre na Chess Up antes de jogar.", "Quando uma partida terminar, ela será salva automaticamente no seu histórico pessoal.", "Abra Partidas para consultar suas últimas 50 partidas.", "O login e a sincronização precisam de internet."]]
+  ]},
+  { title: "Instalação do aplicativo", questions: [
+    ["Como instalo a Chess Up no celular ou computador?", ["Abra a Chess Up em um navegador compatível.", "No Chrome ou Edge, use o botão Instalar app ou a opção de instalação do menu do navegador.", "No iPhone ou iPad, abra pelo Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.", "Depois de instalada, a Chess Up pode ser aberta pela tela inicial do aparelho ou pelo menu de aplicativos.", "A interface já armazenada pode abrir sem internet; login e sincronização exigem conexão."]]
   ]},
   { title: "Sobre mim", questions: [
     ["Como conheço o responsável pelo projeto?", ["Abra o menu de navegação.", "Selecione Sobre mim.", "A página apresenta o perfil, interesses e link do desenvolvedor.", "Para voltar ao projeto, selecione Início."]]
