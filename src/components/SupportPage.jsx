@@ -15,7 +15,7 @@ const topics = [
     ["Como consulto os desafios de xadrez?", ["No menu superior, selecione Desafios ou clique em Conhecer desafios.", "Leia os cartões Mate em um lance, Garfo de cavalo e Proteja suas peças.", "Os cartões são ilustrativos; resolver desafios e conferir respostas ainda não está disponível."]]
   ]},
   { title: "Partidas", questions: [
-    ["Como consulto o histórico de partidas?", ["No menu superior, selecione Partidas.", "Consulte a área Exemplo de histórico.", "Os resultados são fictícios para demonstrar o layout. O site não registra partidas reais."]]
+    ["Como consulto o histórico de partidas?", ["Entre ou crie uma conta na área Minha conta.", "Conclua uma partida enquanto estiver conectado para que ela seja salva automaticamente.", "No menu superior, selecione Partidas para consultar seus últimos 50 jogos e abrir a notação PGN.", "As estatísticas de vitórias, derrotas e empates consideram apenas partidas contra o computador. Partidas entre duas pessoas também aparecem na lista, mas não entram nesses números.", "Partidas não concluídas e partidas realizadas sem login não são salvas na conta."]]
   ]},
   { title: "Aprender", questions: [
     ["Onde vejo como as peças se movimentam?", ["No menu superior, selecione Aprender.", "Consulte os cartões de Rei, Dama, Torre, Bispo, Cavalo e Peão.", "Cada cartão apresenta um resumo introdutório do movimento da peça."]]
