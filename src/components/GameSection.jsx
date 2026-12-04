@@ -340,7 +340,7 @@ function GameSection() {
               <button className={"opponent-option" + (opponent === "local" ? " is-selected" : "")} type="button" aria-pressed={opponent === "local"} onClick={() => { setOpponent("local"); resetGame(); }}>Dois jogadores</button>
               <button className={"opponent-option" + (opponent === "computer" ? " is-selected" : "")} type="button" aria-pressed={opponent === "computer"} onClick={() => { setOpponent("computer"); resetGame(); }}>Contra computador</button>
             </div>
-            <p className="small-note">O computador usa uma estratégia básica. As partidas são locais, não ficam salvas após atualizar a página e não possuem modo on-line.</p>
+            <p className="small-note">O computador usa uma estratégia básica e não há partidas on-line. Partidas concluídas são salvas na sua conta quando você está conectado; sem login, ou antes de concluir, a partida não fica registrada.</p>
           </article>
           <article className="panel stats-panel">
             <h3>Seu histórico pessoal</h3>
