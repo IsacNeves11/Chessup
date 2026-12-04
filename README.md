@@ -37,7 +37,7 @@ O build gera a pasta dist. É o conteúdo de dist que deve ser publicado.
 - src/components/FeatureCard.jsx: card reaproveitável com props.
 - src/components/GameBoard.jsx: tabuleiro visual e seleção de casas.
 - src/components/GameSection.jsx: lógica da partida, relógios e controles.
-- src/components/ContentSections.jsx: desafios demonstrativos, histórico pessoal (últimas 50 partidas) e conteúdos de aprendizado.
+- src/components/ContentSections.jsx: desafios de múltipla escolha, histórico pessoal (últimas 50 partidas) e conteúdos de aprendizado.
 - src/components/AccountPage.jsx e src/context/AuthContext.jsx: cadastro, login e sessão do aluno.
 - src/services/games.js e src/lib/supabase.js: persistência e conexão com Supabase.
 - vite.config.js: manifesto, registro do Service Worker e cache da PWA.
@@ -63,7 +63,7 @@ Na versão em JavaScript puro, o código precisa localizar elementos da página 
 
 ## Limitações atuais
 
-Não há partidas on-line nem modo multijogador pela internet. A partida é local no navegador; quando o aluno está conectado, o resultado final é salvo no histórico da própria conta. Partidas sem login ou não concluídas não são persistidas. O adversário do computador usa uma estratégia simples. Os cartões de desafios são demonstrativos e ainda não têm puzzles interativos, validação de resposta ou pontuação.
+Não há partidas on-line nem modo multijogador pela internet. A partida é local no navegador; quando o aluno está conectado, o resultado final é salvo no histórico da própria conta. Partidas sem login ou não concluídas não são persistidas. O adversário do computador usa uma estratégia simples. A área de desafios oferece perguntas de múltipla escolha com correção e explicação da resposta; ainda não é um sistema de puzzles com tabuleiro, ranking ou pontuação.
 
 ## Publicação
 
