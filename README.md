@@ -37,7 +37,10 @@ O build gera a pasta dist. É o conteúdo de dist que deve ser publicado.
 - src/components/FeatureCard.jsx: card reaproveitável com props.
 - src/components/GameBoard.jsx: tabuleiro visual e seleção de casas.
 - src/components/GameSection.jsx: lógica da partida, relógios e controles.
-- src/components/ContentSections.jsx: desafios, histórico ilustrativo e aprendizado.
+- src/components/ContentSections.jsx: desafios demonstrativos, histórico pessoal (últimas 50 partidas) e conteúdos de aprendizado.
+- src/components/AccountPage.jsx e src/context/AuthContext.jsx: cadastro, login e sessão do aluno.
+- src/services/games.js e src/lib/supabase.js: persistência e conexão com Supabase.
+- vite.config.js: manifesto, registro do Service Worker e cache da PWA.
 - src/components/AboutPage.jsx: tela Sobre mim.
 - src/components/SupportPage.jsx: central de ajuda.
 - src/components/Footer.jsx: rodapé.
@@ -49,8 +52,10 @@ O build gera a pasta dist. É o conteúdo de dist que deve ser publicado.
 - Movimentos legais validados por chess.js.
 - Relógios Rápida (10 min), Blitz (5 min) e Bullet (1 min).
 - Desfazer jogada, virar tabuleiro, nova partida e exportação PGN.
-- Histórico da partida em andamento.
-- Páginas Início, Sobre mim e Suporte na mesma aplicação React.
+- Histórico de lances durante a partida e exportação em PGN.
+- Cadastro/login de alunos e histórico pessoal de partidas concluídas com Supabase.
+- Páginas Início, Sobre mim, Suporte e Minha conta na mesma aplicação React.
+- Instalação como PWA, atualização automática e cache dos arquivos estáticos da aplicação.
 
 ## Comparação com JavaScript puro
 
@@ -58,7 +63,7 @@ Na versão em JavaScript puro, o código precisa localizar elementos da página 
 
 ## Limitações atuais
 
-As partidas são locais e não são salvas em uma conta ou servidor. Não há partidas on-line. O adversário do computador usa uma estratégia simples. Os desafios e o histórico geral são exemplos demonstrativos, sem avaliação de respostas ou estatísticas pessoais.
+Não há partidas on-line nem modo multijogador pela internet. A partida é local no navegador; quando o aluno está conectado, o resultado final é salvo no histórico da própria conta. Partidas sem login ou não concluídas não são persistidas. O adversário do computador usa uma estratégia simples. Os cartões de desafios são demonstrativos e ainda não têm puzzles interativos, validação de resposta ou pontuação.
 
 ## Publicação
 
