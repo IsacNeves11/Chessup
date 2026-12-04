@@ -305,7 +305,7 @@ function GameSection() {
           </div>
           <p className="board-note" aria-live="polite">{statusMessage}</p>
           <div className="game-actions">
-            <button className="button button-secondary" type="button" onClick={undoMove} disabled={history.length === 0 || Boolean(timeoutWinner)}>Desfazer jogada</button>
+            <button className="button button-secondary" type="button" onClick={undoMove} disabled={history.length === 0 || Boolean(timeoutWinner) || game.isGameOver()}>Desfazer jogada</button>
             <button className="button button-secondary" type="button" onClick={() => setBoardFlipped((value) => !value)}>Virar tabuleiro</button>
             <button className="button button-outline" type="button" onClick={exportPGN}>Exportar PGN</button>
             <button className="button button-primary" type="button" onClick={() => resetGame()}>Nova partida</button>
