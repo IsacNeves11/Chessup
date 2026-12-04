@@ -32,7 +32,7 @@ function SupportPage() {
         <span className="section-label">Central de ajuda</span>
         <h1>Como usar o Chess Up</h1>
         <p>Encontre orientações para navegar pelas áreas da plataforma. Escolha uma pergunta para abrir o passo a passo.</p>
-        <p className="support-notice"><strong>Importante:</strong> o tabuleiro permite partidas locais com movimentos legais, relógio, histórico e exportação PGN. O computador usa uma estratégia básica. Desafios e histórico geral são demonstrativos; partidas não são salvas após atualizar a página.</p>
+        <p className="support-notice"><strong>Importante:</strong> o tabuleiro permite partidas locais com movimentos legais, relógio, histórico de lances e exportação PGN. O computador usa uma estratégia básica e os cartões de desafios são demonstrativos. Partidas concluídas são salvas no histórico da conta quando o jogador está conectado; partidas sem login ou não concluídas não ficam registradas.</p>
       </section>
       {topics.map((topic) => (
         <section className="support-topic" key={topic.title}>
