@@ -1,15 +1,57 @@
+import { useEffect, useState } from "react";
 import FeatureCard from "./FeatureCard.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { getMyGames } from "../services/games.js";
 
 const challenges = [
-  { icon: "♛", iconClass: "icon-blue", level: "Iniciante", title: "Mate em um lance", description: "Identificar um movimento que deixaria o rei adversário sem saída.", linkText: "Desafio ilustrativo" },
-  { icon: "♞", iconClass: "icon-green", level: "Intermediário", title: "Garfo de cavalo", description: "Aprender como um cavalo pode ameaçar duas peças ao mesmo tempo.", linkText: "Desafio ilustrativo" },
-  { icon: "♜", iconClass: "icon-gold", level: "Estratégia", title: "Proteja suas peças", description: "Observar ameaças e pensar em um plano antes de fazer uma jogada.", linkText: "Desafio ilustrativo" }
-];
-
-const exampleGames = [
-  { title: "Vitória das brancas", subtitle: "Exemplo · Rápida · Jogador 1 x Jogador 2", reason: "Xeque-mate · Resultado 1-0", moves: "34 lances" },
-  { title: "Empate", subtitle: "Exemplo · Blitz · Jogador 1 x Jogador 2", reason: "Empate demonstrativo · Resultado ½-½", moves: "41 lances" },
-  { title: "Vitória das pretas", subtitle: "Exemplo · Bullet · Jogador 1 x Jogador 2", reason: "Exemplo de resultado · Resultado 0-1", moves: "22 lances" }
+  {
+    id: "mate",
+    icon: "♛",
+    iconClass: "icon-blue",
+    level: "Iniciante",
+    title: "Entenda o xeque-mate",
+    description: "Aprenda o que acontece quando o rei não tem nenhuma defesa legal.",
+    question: "O que define um xeque-mate?",
+    options: [
+      "O rei está em xeque e não existe nenhuma defesa legal.",
+      "O rei pode ser capturado na próxima jogada.",
+      "Todas as peças de uma cor foram capturadas."
+    ],
+    answer: 0,
+    explanation: "No xeque-mate, o rei está ameaçado e o jogador não pode escapar do ataque com nenhum lance legal."
+  },
+  {
+    id: "fork",
+    icon: "♞",
+    iconClass: "icon-green",
+    level: "Intermediário",
+    title: "Garfo de cavalo",
+    description: "Descubra como o cavalo pode criar ameaças contra mais de uma peça.",
+    question: "O que é um garfo de cavalo?",
+    options: [
+      "Um movimento que protege duas casas vazias.",
+      "Um lance que ameaça duas ou mais peças ao mesmo tempo.",
+      "Uma jogada em que o cavalo fica preso no canto."
+    ],
+    answer: 1,
+    explanation: "O garfo acontece quando uma peça, como o cavalo, ataca dois ou mais alvos ao mesmo tempo."
+  },
+  {
+    id: "protect",
+    icon: "♜",
+    iconClass: "icon-gold",
+    level: "Estratégia",
+    title: "Proteja suas peças",
+    description: "Treine o hábito de observar ameaças antes de fazer uma jogada.",
+    question: "Antes de mover uma peça, o que é importante conferir?",
+    options: [
+      "Se a peça vai ficar sem proteção ou entrar em uma casa atacada.",
+      "Se o movimento parece mais rápido que o do adversário.",
+      "Se a peça vai ficar mais perto da borda do tabuleiro."
+    ],
+    answer: 0,
+    explanation: "Antes de jogar, observe as ameaças do adversário e confira se a peça ficará protegida depois do movimento."
+  }
 ];
 
 const pieces = [
@@ -22,41 +64,186 @@ const pieces = [
 ];
 
 export function ChallengesSection() {
+  const [selectedAnswers, setSelectedAnswers] = useState({});
+  const [checkedAnswers, setCheckedAnswers] = useState({});
+
+  function checkAnswer(id) {
+    setCheckedAnswers((current) => ({ ...current, [id]: true }));
+  }
+
+  function retry(id) {
+    setSelectedAnswers((current) => ({ ...current, [id]: "" }));
+    setCheckedAnswers((current) => ({ ...current, [id]: false }));
+  }
+
   return (
     <section className="content-section container" id="problemas">
       <div className="section-heading">
         <span className="section-label">Treine seu raciocínio</span>
         <h2>Desafios de xadrez</h2>
-        <p>Exemplos de desafios que poderão fazer parte da plataforma.</p>
+        <p>Responda a perguntas rápidas para praticar conceitos importantes do xadrez.</p>
       </div>
       <div className="feature-grid">
-        {challenges.map((challenge) => <FeatureCard key={challenge.title} {...challenge} />)}
+        {challenges.map((challenge) => {
+          const selected = selectedAnswers[challenge.id] ?? "";
+          const checked = Boolean(checkedAnswers[challenge.id]);
+          const correct = checked && Number(selected) === challenge.answer;
+
+          return (
+            <article className="feature-card challenge-card" key={challenge.id}>
+              <div className={"feature-icon " + challenge.iconClass} aria-hidden="true">{challenge.icon}</div>
+              <span className="difficulty">{challenge.level}</span>
+              <h3>{challenge.title}</h3>
+              <p>{challenge.description}</p>
+              <div className="challenge-quiz">
+                <strong>{challenge.question}</strong>
+                <label className="challenge-select-label" htmlFor={"challenge-" + challenge.id}>Sua resposta</label>
+                <select
+                  id={"challenge-" + challenge.id}
+                  value={selected}
+                  onChange={(event) => {
+                    setSelectedAnswers((current) => ({ ...current, [challenge.id]: event.target.value }));
+                    setCheckedAnswers((current) => ({ ...current, [challenge.id]: false }));
+                  }}
+                >
+                  <option value="">Escolha uma alternativa</option>
+                  {challenge.options.map((option, index) => (
+                    <option value={String(index)} key={option}>{option}</option>
+                  ))}
+                </select>
+                {!checked ? (
+                  <button className="button button-primary button-full" type="button" disabled={selected === ""} onClick={() => checkAnswer(challenge.id)}>
+                    Conferir resposta
+                  </button>
+                ) : (
+                  <div className={"challenge-feedback " + (correct ? "is-correct" : "is-wrong")} role="status">
+                    <strong>{correct ? "Resposta correta!" : "Não foi dessa vez."}</strong>
+                    <p>{challenge.explanation}</p>
+                    {!correct && <button className="button button-outline button-full" type="button" onClick={() => retry(challenge.id)}>Tentar novamente</button>}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
 }
 
 export function HistorySection() {
+  const { user } = useAuth();
+  const [games, setGames] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    if (!user) {
+      setGames([]);
+      setError("");
+      setLoading(false);
+      return () => { active = false; };
+    }
+
+    setLoading(true);
+    setError("");
+    getMyGames(user.id)
+      .then((items) => {
+        if (active) setGames(items);
+      })
+      .catch((loadError) => {
+        console.error("Erro ao carregar histórico:", loadError);
+        if (active) setError("Não foi possível carregar o histórico. Confirme se o SQL do Supabase já foi executado.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [user]);
+
+  const computerGames = games.filter((game) => game.opponent_type === "computer");
+  const wins = computerGames.filter((game) => game.result === "white_win").length;
+  const losses = computerGames.filter((game) => game.result === "black_win").length;
+  const draws = computerGames.filter((game) => game.result === "draw").length;
+
+  function resultLabel(game) {
+    if (game.result === "draw") return "Empate";
+    if (game.opponent_type === "computer") {
+      return game.result === "white_win" ? "Vitória contra o computador" : "Derrota contra o computador";
+    }
+    return game.result === "white_win" ? "Vitória das brancas" : "Vitória das pretas";
+  }
+
+  function timeLabel(value) {
+    return ({ rapid: "Rápida · 10 min", blitz: "Blitz · 5 min", bullet: "Bullet · 1 min" })[value] || value;
+  }
+
+  function durationLabel(seconds) {
+    const minutes = Math.floor((seconds || 0) / 60);
+    const rest = (seconds || 0) % 60;
+    return minutes ? minutes + " min " + rest + " s" : rest + " s";
+  }
+
   return (
     <section className="content-section container" id="partidas">
       <div className="section-heading">
         <span className="section-label">Partidas</span>
-        <h2>Exemplo de histórico</h2>
-        <p>Modelo visual de como os resultados poderão aparecer futuramente.</p>
+        <h2>Meu histórico</h2>
+        <p>Veja as partidas que você concluiu e acompanhe seus resultados.</p>
       </div>
-      <article className="panel history-panel">
-        <div className="history-header"><h3>Partidas recentes</h3><span className="difficulty">Dados de demonstração</span></div>
-        <ol className="history-list">
-          {exampleGames.map((item) => (
-            <li className="history-item" key={item.title}>
-              <div className="history-item-main">
-                <strong>{item.title}</strong><p>{item.subtitle}</p><span className="history-reason">{item.reason}</span>
-              </div>
-              <span className="history-move-count">{item.moves}</span>
-            </li>
-          ))}
-        </ol>
-      </article>
+
+      {!user ? (
+        <article className="panel history-panel">
+          <h3>Entre para consultar seu histórico</h3>
+          <p className="small-note">Cada aluno tem uma conta e só consegue visualizar as próprias partidas.</p>
+          <a className="button button-primary" href="#conta">Entrar ou criar conta</a>
+        </article>
+      ) : (
+        <article className="panel history-panel">
+          <div className="history-header">
+            <h3>Seu desempenho contra o computador</h3>
+            <span className="difficulty">{computerGames.length} partidas</span>
+          </div>
+          <div className="stat-grid">
+            <div className="stat-card"><strong>{wins}</strong><span>Vitórias</span></div>
+            <div className="stat-card"><strong>{losses}</strong><span>Derrotas</span></div>
+            <div className="stat-card"><strong>{draws}</strong><span>Empates</span></div>
+          </div>
+          <p className="small-note">As estatísticas consideram partidas contra o computador, nas quais você joga com as brancas. Partidas entre duas pessoas também ficam no histórico, mas não entram nesses números.</p>
+
+          <div className="history-header history-list-heading">
+            <h3>Partidas recentes</h3>
+          </div>
+          {loading ? (
+            <p className="small-note">Carregando suas partidas...</p>
+          ) : error ? (
+            <p className="auth-feedback error" role="alert">{error}</p>
+          ) : games.length === 0 ? (
+            <p className="small-note">Você ainda não tem partidas salvas. Termine uma partida para ela aparecer aqui.</p>
+          ) : (
+            <ol className="history-list">
+              {games.map((game) => (
+                <li className="history-item" key={game.id}>
+                  <div className="history-item-main">
+                    <strong>{resultLabel(game)}</strong>
+                    <p>{timeLabel(game.time_control)} · {game.opponent_type === "computer" ? "Contra computador" : "Dois jogadores"} · {game.move_count} lances</p>
+                    <span className="history-reason">{new Date(game.finished_at).toLocaleString("pt-BR")} · {durationLabel(game.duration_seconds)}</span>
+                    {game.pgn && (
+                      <details className="history-pgn">
+                        <summary>Ver notação PGN</summary>
+                        <pre>{game.pgn}</pre>
+                      </details>
+                    )}
+                  </div>
+                  <span className="history-move-count">{game.result === "draw" ? "½–½" : game.result === "white_win" ? "1–0" : "0–1"}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </article>
+      )}
     </section>
   );
 }
