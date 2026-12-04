@@ -9,12 +9,6 @@ const challenges = [
   { icon: "♜", iconClass: "icon-gold", level: "Estratégia", title: "Proteja suas peças", description: "Observar ameaças e pensar em um plano antes de fazer uma jogada.", linkText: "Desafio ilustrativo" }
 ];
 
-const exampleGames = [
-  { title: "Vitória das brancas", subtitle: "Exemplo · Rápida · Jogador 1 x Jogador 2", reason: "Xeque-mate · Resultado 1-0", moves: "34 lances" },
-  { title: "Empate", subtitle: "Exemplo · Blitz · Jogador 1 x Jogador 2", reason: "Empate demonstrativo · Resultado ½-½", moves: "41 lances" },
-  { title: "Vitória das pretas", subtitle: "Exemplo · Bullet · Jogador 1 x Jogador 2", reason: "Exemplo de resultado · Resultado 0-1", moves: "22 lances" }
-];
-
 const pieces = [
   { icon: "♔", iconClass: "icon-blue", title: "Rei", description: "Move-se uma casa em qualquer direção. Não pode ficar em xeque." },
   { icon: "♕", iconClass: "icon-green", title: "Dama", description: "Move-se na horizontal, vertical ou diagonal, sem saltar peças." },
