@@ -4,9 +4,54 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { getMyGames } from "../services/games.js";
 
 const challenges = [
-  { icon: "♛", iconClass: "icon-blue", level: "Iniciante", title: "Mate em um lance", description: "Identificar um movimento que deixaria o rei adversário sem saída.", linkText: "Desafio ilustrativo" },
-  { icon: "♞", iconClass: "icon-green", level: "Intermediário", title: "Garfo de cavalo", description: "Aprender como um cavalo pode ameaçar duas peças ao mesmo tempo.", linkText: "Desafio ilustrativo" },
-  { icon: "♜", iconClass: "icon-gold", level: "Estratégia", title: "Proteja suas peças", description: "Observar ameaças e pensar em um plano antes de fazer uma jogada.", linkText: "Desafio ilustrativo" }
+  {
+    id: "mate",
+    icon: "♛",
+    iconClass: "icon-blue",
+    level: "Iniciante",
+    title: "Entenda o xeque-mate",
+    description: "Aprenda o que acontece quando o rei não tem nenhuma defesa legal.",
+    question: "O que define um xeque-mate?",
+    options: [
+      "O rei está em xeque e não existe nenhuma defesa legal.",
+      "O rei pode ser capturado na próxima jogada.",
+      "Todas as peças de uma cor foram capturadas."
+    ],
+    answer: 0,
+    explanation: "No xeque-mate, o rei está ameaçado e o jogador não pode escapar do ataque com nenhum lance legal."
+  },
+  {
+    id: "fork",
+    icon: "♞",
+    iconClass: "icon-green",
+    level: "Intermediário",
+    title: "Garfo de cavalo",
+    description: "Descubra como o cavalo pode criar ameaças contra mais de uma peça.",
+    question: "O que é um garfo de cavalo?",
+    options: [
+      "Um movimento que protege duas casas vazias.",
+      "Um lance que ameaça duas ou mais peças ao mesmo tempo.",
+      "Uma jogada em que o cavalo fica preso no canto."
+    ],
+    answer: 1,
+    explanation: "O garfo acontece quando uma peça, como o cavalo, ataca dois ou mais alvos ao mesmo tempo."
+  },
+  {
+    id: "protect",
+    icon: "♜",
+    iconClass: "icon-gold",
+    level: "Estratégia",
+    title: "Proteja suas peças",
+    description: "Treine o hábito de observar ameaças antes de fazer uma jogada.",
+    question: "Antes de mover uma peça, o que é importante conferir?",
+    options: [
+      "Se a peça vai ficar sem proteção ou entrar em uma casa atacada.",
+      "Se o movimento parece mais rápido que o do adversário.",
+      "Se a peça vai ficar mais perto da borda do tabuleiro."
+    ],
+    answer: 0,
+    explanation: "Antes de jogar, observe as ameaças do adversário e confira se a peça ficará protegida depois do movimento."
+  }
 ];
 
 const pieces = [
@@ -19,15 +64,68 @@ const pieces = [
 ];
 
 export function ChallengesSection() {
+  const [selectedAnswers, setSelectedAnswers] = useState({});
+  const [checkedAnswers, setCheckedAnswers] = useState({});
+
+  function checkAnswer(id) {
+    setCheckedAnswers((current) => ({ ...current, [id]: true }));
+  }
+
+  function retry(id) {
+    setSelectedAnswers((current) => ({ ...current, [id]: "" }));
+    setCheckedAnswers((current) => ({ ...current, [id]: false }));
+  }
+
   return (
     <section className="content-section container" id="problemas">
       <div className="section-heading">
         <span className="section-label">Treine seu raciocínio</span>
         <h2>Desafios de xadrez</h2>
-        <p>Exemplos de desafios que poderão fazer parte da plataforma.</p>
+        <p>Responda a perguntas rápidas para praticar conceitos importantes do xadrez.</p>
       </div>
       <div className="feature-grid">
-        {challenges.map((challenge) => <FeatureCard key={challenge.title} {...challenge} />)}
+        {challenges.map((challenge) => {
+          const selected = selectedAnswers[challenge.id] ?? "";
+          const checked = Boolean(checkedAnswers[challenge.id]);
+          const correct = checked && Number(selected) === challenge.answer;
+
+          return (
+            <article className="feature-card challenge-card" key={challenge.id}>
+              <div className={"feature-icon " + challenge.iconClass} aria-hidden="true">{challenge.icon}</div>
+              <span className="difficulty">{challenge.level}</span>
+              <h3>{challenge.title}</h3>
+              <p>{challenge.description}</p>
+              <div className="challenge-quiz">
+                <strong>{challenge.question}</strong>
+                <label className="challenge-select-label" htmlFor={"challenge-" + challenge.id}>Sua resposta</label>
+                <select
+                  id={"challenge-" + challenge.id}
+                  value={selected}
+                  onChange={(event) => {
+                    setSelectedAnswers((current) => ({ ...current, [challenge.id]: event.target.value }));
+                    setCheckedAnswers((current) => ({ ...current, [challenge.id]: false }));
+                  }}
+                >
+                  <option value="">Escolha uma alternativa</option>
+                  {challenge.options.map((option, index) => (
+                    <option value={String(index)} key={option}>{option}</option>
+                  ))}
+                </select>
+                {!checked ? (
+                  <button className="button button-primary button-full" type="button" disabled={selected === ""} onClick={() => checkAnswer(challenge.id)}>
+                    Conferir resposta
+                  </button>
+                ) : (
+                  <div className={"challenge-feedback " + (correct ? "is-correct" : "is-wrong")} role="status">
+                    <strong>{correct ? "Resposta correta!" : "Não foi dessa vez."}</strong>
+                    <p>{challenge.explanation}</p>
+                    {!correct && <button className="button button-outline button-full" type="button" onClick={() => retry(challenge.id)}>Tentar novamente</button>}
+                  </div>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
